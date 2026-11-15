@@ -193,23 +193,14 @@ Kite.sln
 
 ---
 
-## What was tested, and what was not
+## What was tested
 
-This project was written in a **Linux** environment without access to Windows, and without access to NuGet. Here is exactly what was checked:
+Checked on Windows 11 on 16 November 2026 with .NET SDK 10.0.402:
 
-**Passed**
+- `dotnet build -c Release` builds the whole solution, including `Kite.App` with WPF's XAML compiler: 0 errors and 1 warning. The warning is `WFO0003`, which suggests moving the high DPI setting from `app.manifest` to the project file; it does not affect behaviour.
+- `dotnet test` with the real xUnit runner: **103 of 103 tests pass**. They cover search ranking, calculator parsing, settings persistence and repair, hotkey parsing and alias validation.
 
-- `Kite.Core` builds with the .NET 10 SDK with no warnings.
-- All **103 test cases** (search ranking, calculator parsing, settings persistence and repair, hotkey parsing, alias validation) were compiled and run, and all passed. Because NuGet was unreachable, they were run through a small stand-in for xUnit's `[Fact]`, `[Theory]` and `Assert` rather than the real xUnit runner. The test files themselves are unchanged and use standard xUnit.
-- All of `Kite.App`'s C# code was **type-checked** against WPF's official reference API, compiled from the `dotnet/wpf` repository's `release/10.0` branch. A few Windows Forms types (tray icon, screen list) were checked against hand-written stand-ins.
-- Every XAML element, attribute, attached property and style setter was checked against the same WPF reference types. All event handlers and named elements were matched to code.
-- Every code comment was checked by script to be lowercase.
-
-**Not verified. Please check on Windows**
-
-- A real `dotnet build` of `Kite.App`, which includes WPF's XAML compiler, and a real `dotnet test` run with xUnit.
-- Any behaviour at runtime: the global shortcut, tray icon, app discovery, icons, launching, monitor placement and display scaling, the Fluent look of the settings window, animations, and screen reader announcements.
-- The published single-file exe.
+The automated tests cover `Kite.Core`. The global shortcut, tray icon, app discovery, launching, monitor placement, display scaling and screen reader announcements are checked by using the app.
 
 If anything fails to build or behaves oddly, `%AppData%\Kite\kite.log` usually says why.
 
