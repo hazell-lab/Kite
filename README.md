@@ -50,6 +50,8 @@ dotnet test -c Release
 dotnet run --project src/Kite.App -c Release
 ```
 
+GitHub Actions restores, builds and runs the tests on Windows for every push to `main` and every pull request (`.github/workflows/tests.yml`).
+
 Kite starts in the notification area and shows a short "Kite is running" notice. Press **Alt+Space** to open it.
 
 > If Alt+Space is already taken, for example by PowerToys Run, Kite tells you and offers to open settings so you can pick another shortcut.
